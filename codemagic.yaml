@@ -3,17 +3,27 @@ workflows:
   android-debug:
     name: HARVESTER PRO - Android APK
     max_build_duration: 60
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
+
     environment:
       flutter: stable
+
     scripts:
       - name: Extract project files
-        script: unzip -o harvester_pro_flutter_ready.zip -d . -x codemagic.yaml
-      - name: Generate Android and iOS folders
-        script: flutter create --platforms=android,ios .
-      - name: Get Flutter packages
-        script: flutter pub get
+        script: |
+          unzip -o harvester_pro_flutter_ready.zip -d . -x codemagic.yaml
+
+      - name: Generate Android project
+        script: |
+          flutter create --platforms=android .
+
+      - name: Install dependencies
+        script: |
+          flutter pub get
+
       - name: Build APK
-        script: flutter build apk --debug
+        script: |
+          flutter build apk --debug
+
     artifacts:
       - build/app/outputs/flutter-apk/app-debug.apk
