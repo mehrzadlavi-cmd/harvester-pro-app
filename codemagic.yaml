@@ -1,3 +1,4 @@
+
 workflows:
   android-debug:
     name: HARVESTER PRO - Android APK
@@ -6,11 +7,13 @@ workflows:
     environment:
       flutter: stable
     scripts:
-      - name: Generate Android and iOS platform folders
+      - name: Extract project files
+        script: unzip -o harvester_pro_flutter_ready.zip -d . -x codemagic.yaml
+      - name: Generate Android and iOS folders
         script: flutter create --platforms=android,ios .
       - name: Get Flutter packages
         script: flutter pub get
-      - name: Build installable debug APK
+      - name: Build APK
         script: flutter build apk --debug
     artifacts:
       - build/app/outputs/flutter-apk/app-debug.apk
